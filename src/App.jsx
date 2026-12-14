@@ -658,7 +658,8 @@ function App() {
   const [welcomeLeaving, setWelcomeLeaving] = useState(false);
   const [welcomeExiting, setWelcomeExiting] = useState(false);
   const [filter, setFilter] = useState('All');
-  const [sent, setSent] = useState(false);
+  const [contactState, setContactState] = useState('idle');
+  const [contactError, setContactError] = useState('');
   const [activeSection, setActiveSection] = useState('intro');
   const [scrollOffset, setScrollOffset] = useState(0);
   const [currentPage, setCurrentPage] = useState('home');
@@ -799,14 +800,39 @@ function App() {
     return () => cardObserver.disconnect();
   }, [filter, currentPage]);
 
+  function openEmailDraft(event) {
+    const data = new FormData(event.currentTarget.closest('form'));
+    const subject = encodeURIComponent(data.get('subject') || 'Portfolio inquiry');
+    const body = encodeURIComponent(data.get('message') + '\n\n' + data.get('name') + '\n' + data.get('email'));
+    event.currentTarget.href = 'mailto:zlekhit@gmail.com?subject=' + subject + '&body=' + body;
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
+    if (contactState === 'sending') return;
     const form = event.currentTarget;
-    const response = await fetch('/api/contact', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(form)))
-    });
-    if (response.ok) { setSent(true); form.reset(); }
+    const data = Object.fromEntries(new FormData(form));
+    setContactError('');
+    setContactState('sending');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(15000)
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        setContactError(response.status === 400 && result.error
+          ? result.error : 'Could not send your message.');
+        setContactState('idle');
+        return;
+      }
+      setContactState('sent');
+    } catch {
+      setContactError('Could not confirm delivery.');
+      setContactState('idle');
+    }
   }
 
   return (
@@ -869,7 +895,13 @@ function App() {
           <div className="hero-main">
             <div className="hero-headline-wrap">
               <h1>I build <em>what's next.</em><br /><span className="hero-identity">LeZScripts / Lekhit Zambre</span></h1>
-              <p className="hero-intro">Code with purpose. Building useful full-stack products and machine learning solutions for real-world problems.</p>
+              <strong className="hero-role">Backend Developer &amp; AI Enthusiast</strong>
+              <p className="hero-intro">I build APIs, full-stack applications and machine learning solutions using Python, FastAPI and React.</p>
+              <p className="hero-availability">Open to full-time opportunities</p>
+              <div className="hero-resume">
+                <a href="/Lekhit-Zambre-Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
+                <a href="/Lekhit-Zambre-Resume.pdf" download>Download Resume ↓</a>
+              </div>
             </div>
             <div
               className="hero-photo-wrap"
@@ -1085,8 +1117,8 @@ function App() {
             </div>
 
             <form className="contact-card-body" onSubmit={handleSubmit}>
-              {sent ? (
-                <div className="success-message">
+              {contactState === 'sent' ? (
+                <div className="success-message" role="status">
                   <span className="success-icon">✳</span>
                   <h3>Message received.</h3>
                   <p>Thanks for reaching out. I'll be in touch soon.</p>
@@ -1095,28 +1127,33 @@ function App() {
                 <>
                   <div className="contact-field-group">
                     <label htmlFor="contact-name" className="contact-field-label">YOUR NAME</label>
-                    <input id="contact-name" name="name" required placeholder="Enter your name" className="contact-field-input" />
+                    <input id="contact-name" maxLength={100} readOnly={contactState === 'sending'} name="name" required placeholder="Enter your name" className="contact-field-input" />
                   </div>
 
                   <div className="contact-field-group">
                     <label htmlFor="contact-email" className="contact-field-label">YOUR EMAIL</label>
-                    <input id="contact-email" name="email" type="email" required placeholder="your@email.com" className="contact-field-input" />
+                    <input id="contact-email" maxLength={254} readOnly={contactState === 'sending'} name="email" type="email" required placeholder="your@email.com" className="contact-field-input" />
                   </div>
 
                   <div className="contact-field-group">
                     <label htmlFor="contact-subject" className="contact-field-label">SUBJECT</label>
-                    <input id="contact-subject" name="subject" placeholder="e.g. Custom Web App MVP" className="contact-field-input" />
+                    <input id="contact-subject" maxLength={160} readOnly={contactState === 'sending'} name="subject" placeholder="e.g. Custom Web App MVP" className="contact-field-input" />
                   </div>
 
                   <div className="contact-field-group">
                     <label htmlFor="contact-message" className="contact-field-label">MESSAGE</label>
-                    <textarea id="contact-message" name="message" required rows={3} placeholder="Tell me about your project timeline, requirements, or idea..." className="contact-field-input contact-field-textarea" />
+                    <textarea id="contact-message" maxLength={5000} readOnly={contactState === 'sending'} name="message" required rows={3} placeholder="Tell me about your project timeline, requirements, or idea..." className="contact-field-input contact-field-textarea" />
                   </div>
 
+                  {contactError && (
+                    <p role="alert" className="contact-error">
+                      {contactError} Try again or <a href="mailto:zlekhit@gmail.com" onClick={openEmailDraft}>open your email app</a> to send the message to zlekhit@gmail.com.
+                    </p>
+                  )}
                   <div className="contact-card-footer">
-                    <span className="contact-status-text">Ready to send.</span>
-                    <button className="contact-submit-btn" type="submit">
-                      SEND MESSAGE
+                    <span className="contact-status-text" aria-live="polite">{contactState === 'sending' ? 'Sending…' : contactError ? '' : 'Ready to send.'}</span>
+                    <button className="contact-submit-btn" type="submit" disabled={contactState === 'sending'}>
+                      {contactState === 'sending' ? 'SENDING…' : 'SEND MESSAGE'}
                     </button>
                   </div>
                 </>

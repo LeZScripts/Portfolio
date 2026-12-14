@@ -325,7 +325,6 @@
 
 .hero {
     min-height: 100vh;
-    height: 100vh;
     padding-top: clamp(70px, 10vh, 90px) !important;
     padding-bottom: clamp(24px, 4vh, 48px);
     box-sizing: border-box;
@@ -454,11 +453,23 @@
 
 @media (max-width: 868px) {
     .hero-main {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: center;
         gap: 20px;
     }
 
+    .hero-headline-wrap, .hero-photo-wrap {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .hero-headline-wrap {
+        padding-bottom: 0;
+    }
+
     .hero-photo-wrap {
+        justify-content: center;
         height: 260px;
     }
 }
@@ -1566,6 +1577,56 @@ h2 em {
 .outlined {
     color: transparent;
     -webkit-text-stroke: 2px var(--ink);
+}
+
+.hero-role {
+    font-size: clamp(18px, 1.65vw, 25px);
+    line-height: 1.25;
+    letter-spacing: -.03em;
+}
+
+.hero-availability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 14px;
+}
+
+.hero-availability::before {
+    content: '';
+    flex: 0 0 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #55de91;
+    box-shadow: 0 0 0 4px #55de911a;
+}
+
+.hero-resume {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hero-resume a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hero-resume a:first-child {
+    background: var(--coral);
+    color: var(--paper);
+}
+
+.hero-resume a:is(:hover, :focus-visible) {
+    border-color: var(--ink);
+    text-decoration: underline;
 }
 
 .hero-intro {
@@ -3351,4 +3412,20 @@ body::before {
 
 .project-links a:hover {
     text-decoration: underline;
+}
+
+.contact-error {
+    color: #ffac9c;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-error a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.contact-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
 }
