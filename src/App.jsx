@@ -1,5 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 
+const homeSections = ['intro', 'about', 'skills', 'work', 'contact'];
+
 const projects = [
   {
     id: 4,
@@ -687,20 +689,28 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const sections = document.querySelectorAll('section[id], main[id]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
+    if (currentPage !== 'home') return;
+
+    const sections = homeSections.map(id => document.getElementById(id));
+    const updateActiveSection = () => {
+      // Track the section crossing the upper third, even on very tall sections.
+      const marker = window.innerHeight / 3;
+      const atBottom = window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const current = atBottom
+        ? sections.at(-1)
+        : sections.findLast(section => section.getBoundingClientRect().top <= marker);
+      setActiveSection(current?.id ?? 'intro');
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
+  }, [currentPage]);
 
   useEffect(() => {
     const isLastMessage = welcomeIndex === welcomeMessages.length - 1;
@@ -813,10 +823,7 @@ function App() {
       <header className={`topbar ${!welcomeExiting ? 'topbar-hidden' : 'topbar-visible'}`}>
         <a className="nav-brand" href="#intro" aria-label="Lekhit Zambre home">
           <div className="nav-logo-wrap">
-            <img src="/logo.png" alt="LZ Emblem" className="nav-logo-img" />
-            <div className="logo-sparkle s-1">✳</div>
-            <div className="logo-sparkle s-2">✦</div>
-            <div className="logo-sparkle s-3">✳</div>
+            <img src="/lz.svg" alt="le.z" className="nav-logo-img" />
           </div>
         </a>
 
@@ -825,11 +832,16 @@ function App() {
         <nav className="nav-links-pill" aria-label="Main navigation">
           {currentPage === 'home' ? (
             <>
-              <a href="#intro" className={`nav-pill ${activeSection === 'intro' ? 'active' : ''}`}>INTRO</a>
-              <a href="#about" className={`nav-pill ${activeSection === 'about' ? 'active' : ''}`}>ABOUT</a>
-              <a href="#skills" className={`nav-pill ${activeSection === 'skills' ? 'active' : ''}`}>SKILLS</a>
-              <a href="#work" className={`nav-pill ${activeSection === 'work' ? 'active' : ''}`}>WORK</a>
-              <a href="#contact" className={`nav-pill ${activeSection === 'contact' ? 'active' : ''}`}>CONTACT</a>
+              {homeSections.map(id => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className={`nav-pill ${activeSection === id ? 'active' : ''}`}
+                  aria-current={activeSection === id ? 'location' : undefined}
+                >
+                  {id.toUpperCase()}
+                </a>
+              ))}
               <button
                 onClick={() => { setCurrentPage('beyond'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="nav-pill beyond-pill"
@@ -858,16 +870,6 @@ function App() {
             <div className="hero-headline-wrap">
               <h1>I build <em>what's next.</em><br /><span className="hero-identity">LeZScripts / Lekhit Zambre</span></h1>
               <p className="hero-intro">Code with purpose. Building useful full-stack products and machine learning solutions for real-world problems.</p>
-              <div className="hero-cta-row">
-                <a
-                  href="https://drive.google.com/file/d/1Li3jpLQGE4xcl3ghW8qaKXkcGAT5M3mq/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-resume-hero"
-                >
-                  VIEW RESUME ↗
-                </a>
-              </div>
             </div>
             <div
               className="hero-photo-wrap"

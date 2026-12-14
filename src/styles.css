@@ -28,7 +28,7 @@
         border-radius: 50%;
         pointer-events: none;
         z-index: 9999;
-        transition: transform 0.04s ease-out, background-color 0.2s ease, width 0.2s ease, height 0.2s ease;
+        transition: transform 0.04s ease-out, scale 0.2s ease, background-color 0.2s ease, width 0.2s ease, height 0.2s ease;
         box-shadow: 0 0 12px rgba(216, 243, 107, 0.85);
     }
 
@@ -46,7 +46,7 @@
     }
 
     .custom-cursor-dot.hovered {
-        transform: scale(2.2) !important;
+        scale: 2.2;
         background-color: var(--coral);
         box-shadow: 0 0 16px rgba(255, 117, 95, 0.95);
     }
@@ -362,39 +362,8 @@
     white-space: normal;
 }
 
-.hero-cta-row {
-    margin-top: 14px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    z-index: 5;
-}
 
-.btn-resume-hero {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 14px 34px;
-    border-radius: 999px;
-    background: #ff5f40;
-    color: #ffffff !important;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    box-shadow: 0 8px 24px rgba(255, 95, 64, 0.38);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
-    cursor: pointer;
-}
 
-.btn-resume-hero:hover {
-    background: #ff4d2e;
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 14px 35px rgba(255, 95, 64, 0.6);
-}
 
 .hero-photo-wrap {
     flex: 1 1 50%;
@@ -1514,67 +1483,10 @@ button {
 }
 
 .nav-logo-img {
-    height: 32px;
+    height: 26px;
     width: auto;
     display: block;
     object-fit: contain;
-    filter: drop-shadow(0 0 8px rgba(255, 95, 64, 0.5));
-    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.nav-brand:hover .nav-logo-img {
-    filter: drop-shadow(0 0 18px rgba(255, 95, 64, 1)) drop-shadow(0 0 30px rgba(255, 77, 77, 0.85));
-    animation: logoPopPulse 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes logoPopPulse {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.25) rotate(-6deg);
-    }
-    100% {
-        transform: scale(1.15) rotate(0deg);
-    }
-}
-
-.logo-sparkle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    pointer-events: none;
-    font-size: 13px;
-    color: #ff4d4d;
-    text-shadow: 0 0 10px #ff4d4d, 0 0 18px #ff0033;
-    opacity: 0;
-}
-
-.nav-brand:hover .s-1 {
-    animation: sparkleBurst1 0.65s ease-out forwards;
-}
-
-.nav-brand:hover .s-2 {
-    animation: sparkleBurst2 0.75s ease-out forwards;
-}
-
-.nav-brand:hover .s-3 {
-    animation: sparkleBurst3 0.7s ease-out forwards;
-}
-
-@keyframes sparkleBurst1 {
-    0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
-    100% { transform: translate(-28px, -22px) scale(1.2); opacity: 0; }
-}
-
-@keyframes sparkleBurst2 {
-    0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
-    100% { transform: translate(22px, -24px) scale(1.4); opacity: 0; }
-}
-
-@keyframes sparkleBurst3 {
-    0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
-    100% { transform: translate(24px, 16px) scale(1.1); opacity: 0; }
 }
 
 .nav-divider {
