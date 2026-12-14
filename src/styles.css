@@ -728,11 +728,6 @@
     }
 }
 
-.contact {
-    padding-top: 80px;
-    padding-bottom: 84px;
-}
-
 .vibe {
     padding-top: 80px;
     padding-bottom: 84px;
@@ -785,15 +780,6 @@
     color: var(--coral);
 }
 
-.contact {
-    width: 100%;
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 80px;
-    padding-top: 120px;
-    padding-bottom: 120px;
-}
-
 .vibe {
     width: 100%;
     padding-top: 80px;
@@ -802,13 +788,6 @@
 }
 
 @media (max-width: 860px) {
-    .contact {
-        grid-template-columns: 1fr !important;
-        gap: 48px;
-        padding-top: 80px;
-        padding-bottom: 80px;
-    }
-
     .vibe {
         padding-top: 40px;
         padding-bottom: 80px;
@@ -2055,47 +2034,19 @@ h2 {
 }
 
 .contact {
-    padding-top: clamp(40px, 8vh, 80px);
-    padding-bottom: clamp(40px, 8vh, 80px);
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: clamp(24px, 4vw, 56px);
-    align-items: center;
-    min-height: 100vh;
-    box-sizing: border-box;
+    padding-block: clamp(64px, 10vh, 110px);
+    text-align: center;
 }
 
 .contact-heading h2 {
-    margin-bottom: 16px;
-}
-
-.contact-heading p {
-    max-width: 380px;
-    line-height: 1.55;
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 24px;
-}
-
-.connect-social-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 24px;
-}
-
-.connect-label {
-    font: 600 11px 'DM Mono', monospace;
-    color: #ff5f40;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    margin: 0 0 28px;
 }
 
 .social-pill-grid {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
-    max-width: 420px;
 }
 
 .social-pill-item {
@@ -2132,160 +2083,6 @@ h2 {
 
 .social-pill-item:hover svg {
     transform: scale(1.15);
-}
-
-.contact-card-window {
-    background: rgba(12, 16, 14, 0.88) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 14px;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.08);
-    overflow: hidden;
-    max-width: 520px;
-    width: 100%;
-    margin: 0 auto;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.contact-card-window:hover {
-    border-color: rgba(255, 95, 64, 0.4);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 95, 64, 0.14);
-}
-
-.contact-card-header {
-    height: 38px;
-    padding: 0 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.03);
-}
-
-.contact-window-dots {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.contact-window-dots .dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-}
-
-.contact-window-dots .dot-red {
-    background: #ff5f40;
-    box-shadow: 0 0 6px rgba(255, 95, 64, 0.5);
-}
-
-.contact-window-dots .dot-yellow {
-    background: #ffbd2e;
-}
-
-.contact-window-dots .dot-green {
-    background: #27c93f;
-}
-
-.contact-window-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    color: rgba(255, 255, 255, 0.5);
-    text-transform: uppercase;
-}
-
-.contact-window-dummy {
-    width: 36px;
-}
-
-.contact-card-body {
-    padding: 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.contact-field-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.contact-field-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: rgba(255, 255, 255, 0.55);
-    text-transform: uppercase;
-}
-
-.contact-field-input {
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 0;
-    padding: 4px 0 6px 0;
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: #ffffff;
-    outline: none;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.contact-field-input::placeholder {
-    color: rgba(255, 255, 255, 0.25);
-}
-
-.contact-field-input:focus {
-    border-bottom-color: #ff5f40;
-    box-shadow: 0 1px 0 #ff5f40;
-}
-
-.contact-field-textarea {
-    resize: vertical;
-    min-height: 52px;
-    line-height: 1.4;
-}
-
-.contact-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 6px;
-}
-
-.contact-status-text {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.45);
-}
-
-.contact-submit-btn {
-    background: #ff5f40;
-    color: #ffffff;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 10px 22px;
-    border-radius: 10px;
-    border: none;
-    box-shadow: 0 6px 20px rgba(255, 95, 64, 0.4);
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.contact-submit-btn:hover {
-    transform: translateY(-2px);
-    background: #ff4d2e;
-    box-shadow: 0 10px 26px rgba(255, 95, 64, 0.65);
-}
-
-.contact-submit-btn:active {
-    transform: translateY(0);
 }
 
 .playlist-tabs {
@@ -2391,8 +2188,7 @@ h2 {
     }
 
     .work,
-    .about,
-    .contact {
+    .about {
         padding-top: 90px;
         padding-bottom: 100px;
     }
@@ -2414,8 +2210,7 @@ h2 {
         margin-bottom: 58px;
     }
 
-    .about,
-    .contact {
+    .about {
         display: block;
     }
 
@@ -2427,14 +2222,6 @@ h2 {
 
     .service-list {
         margin-top: 60px;
-    }
-
-    .contact-heading {
-        margin-bottom: 45px;
-    }
-
-    .contact-form {
-        padding-top: 0;
     }
 
     .footer {
@@ -3419,22 +3206,6 @@ body::before {
 
 .project-links a:hover {
     text-decoration: underline;
-}
-
-.contact-error {
-    color: #ffac9c;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.contact-error a {
-    color: inherit;
-    text-decoration: underline;
-}
-
-.contact-submit-btn:disabled {
-    opacity: 0.7;
-    cursor: wait;
 }
 
 .project-visual-6 {
