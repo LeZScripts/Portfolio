@@ -1146,7 +1146,7 @@
 }
 
 .welcome-screen-exiting .welcome-final .welcome-text {
-    animation: final-welcome-zoom 900ms cubic-bezier(.76, 0, .18, 1) forwards;
+    animation: final-welcome-zoom 460ms cubic-bezier(.76, 0, .18, 1) forwards;
     transform-origin: center bottom;
 }
 
@@ -1163,11 +1163,11 @@
 }
 
 .welcome-screen-exiting {
-    animation: welcome-screen-reveal 900ms cubic-bezier(.76, 0, .18, 1) forwards;
+    animation: welcome-screen-reveal 460ms cubic-bezier(.76, 0, .18, 1) forwards;
 }
 
 .welcome-screen-exiting .welcome-text-wrap {
-    animation: welcome-words-zoom 900ms cubic-bezier(.76, 0, .18, 1) forwards;
+    animation: welcome-words-zoom 460ms cubic-bezier(.76, 0, .18, 1) forwards;
 }
 
 @keyframes welcome-words-zoom {
@@ -1206,11 +1206,11 @@
 }
 
 .welcome-screen-exiting {
-    animation: welcome-screen-reveal 900ms cubic-bezier(.76, 0, .18, 1) forwards;
+    animation: welcome-screen-reveal 460ms cubic-bezier(.76, 0, .18, 1) forwards;
 }
 
 .welcome-screen-exiting .welcome-text-wrap {
-    animation: welcome-words-zoom 900ms cubic-bezier(.76, 0, .18, 1) forwards;
+    animation: welcome-words-zoom 460ms cubic-bezier(.76, 0, .18, 1) forwards;
 }
 
 @keyframes welcome-words-zoom {
@@ -1332,7 +1332,7 @@ button {
 }
 
 .welcome-screen-exiting {
-    animation: welcome-zoom-out 900ms cubic-bezier(.76, 0, .18, 1) forwards;
+    animation: welcome-zoom-out 460ms cubic-bezier(.76, 0, .18, 1) forwards;
     pointer-events: none;
 }
 
@@ -1360,7 +1360,7 @@ button {
     font: 400 clamp(20px, 3vw, 30px)/1.1 'Space Grotesk', sans-serif;
     letter-spacing: .02em;
     padding-top: 15px;
-    animation: welcome-text-from-line 520ms cubic-bezier(.22, .7, .25, 1) both;
+    animation: welcome-text-from-line 150ms cubic-bezier(.22, .7, .25, 1) both;
 }
 
 .welcome-underline {
@@ -1375,7 +1375,7 @@ button {
 }
 
 .welcome-message-leaving .welcome-text {
-    animation: welcome-text-to-line 300ms cubic-bezier(.76, 0, .18, 1) both;
+    animation: welcome-text-to-line 130ms cubic-bezier(.76, 0, .18, 1) both;
 }
 
 @keyframes welcome-text-from-line {

@@ -72,12 +72,20 @@ const projects = [
   }
 ];
 
+const welcomeKey = 'portfolio.welcomeSeen';
+
+function hasSeenWelcome() {
+  try {
+    return sessionStorage.getItem(welcomeKey) === '1';
+  } catch {
+    return false;
+  }
+}
+
 const welcomeMessages = [
   'Hello',
   'नमस्ते',
   'नमस्कार',
-  'Hallo',
-  'こんにちは',
   'Welcome | स्वागत है'
 ];
 
@@ -697,7 +705,8 @@ function BeyondCodingPage() {
 function App() {
   const [welcomeIndex, setWelcomeIndex] = useState(0);
   const [welcomeLeaving, setWelcomeLeaving] = useState(false);
-  const [welcomeExiting, setWelcomeExiting] = useState(false);
+  const [skipWelcome] = useState(hasSeenWelcome);
+  const [welcomeExiting, setWelcomeExiting] = useState(skipWelcome);
   const [filter, setFilter] = useState('All');
   const [activeSection, setActiveSection] = useState('intro');
   const [scrollOffset, setScrollOffset] = useState(0);
@@ -713,11 +722,15 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (!welcomeExiting) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+    if (welcomeExiting) return;
+    try {
+      sessionStorage.setItem(welcomeKey, '1');
+    } catch {
+      // Storage may be disabled, but the intro should still finish.
     }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
   }, [welcomeExiting]);
 
   useEffect(() => {
@@ -753,10 +766,11 @@ function App() {
   }, [currentPage]);
 
   useEffect(() => {
+    if (welcomeExiting) return;
     const isLastMessage = welcomeIndex === welcomeMessages.length - 1;
     const leaveTimer = setTimeout(() => {
       if (!isLastMessage) setWelcomeLeaving(true);
-    }, 700);
+    }, 350);
     const changeTimer = setTimeout(() => {
       if (isLastMessage) {
         setWelcomeExiting(true);
@@ -764,12 +778,12 @@ function App() {
         setWelcomeLeaving(false);
         setWelcomeIndex((currentIndex) => currentIndex + 1);
       }
-    }, isLastMessage ? 1000 : 1000);
+    }, isLastMessage ? 600 : 480);
     return () => {
       clearTimeout(leaveTimer);
       clearTimeout(changeTimer);
     };
-  }, [welcomeIndex]);
+  }, [welcomeIndex, welcomeExiting]);
 
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
   const [cursorHovered, setCursorHovered] = useState(false);
@@ -843,13 +857,15 @@ function App() {
     <div className="site-shell">
       <div className={`custom-cursor-dot ${cursorHovered ? 'hovered' : ''}`} style={{ transform: `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)` }} />
       <div className={`custom-cursor-ring ${cursorHovered ? 'hovered' : ''}`} style={{ transform: `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)` }} />
-      <div className={`welcome-screen ${welcomeExiting ? 'welcome-screen-exiting' : ''}`} aria-hidden="true">
-        <div className={`welcome-message ${welcomeLeaving ? 'welcome-message-leaving' : ''} ${welcomeIndex === welcomeMessages.length - 1 ? 'welcome-final' : ''}`}>
-          <div className="welcome-text-wrap">
-            <span className="welcome-text" key={welcomeIndex}>{welcomeMessages[welcomeIndex]}</span>
+      {!skipWelcome && (
+        <div className={`welcome-screen ${welcomeExiting ? 'welcome-screen-exiting' : ''}`} aria-hidden="true">
+          <div className={`welcome-message ${welcomeLeaving ? 'welcome-message-leaving' : ''} ${welcomeIndex === welcomeMessages.length - 1 ? 'welcome-final' : ''}`}>
+            <div className="welcome-text-wrap">
+              <span className="welcome-text" key={welcomeIndex}>{welcomeMessages[welcomeIndex]}</span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
       <header className={`topbar ${!welcomeExiting ? 'topbar-hidden' : 'topbar-visible'}`}>
         <a className="nav-brand" href="#intro" aria-label="Lekhit Zambre home">
           <div className="nav-logo-wrap">
@@ -961,15 +977,15 @@ function App() {
               <div className="stat-num">
                 <CounterNumber target={10} suffix="+" />
               </div>
-              <div className="stat-label">TECHNOLOGIES MASTERED</div>
+              <div className="stat-label">TECHNOLOGIES USED</div>
             </div>
           </div>
 
           <div className="about-content-grid">
             <div className="about-bio-col">
-              <h3>Building robust solutions<br /><span className="dimmed">with precision and purpose.</span></h3>
-              <p>I am an IT Engineering student at Shah and Anchor Kutchhi Engineering College (University of Mumbai). I specialize in building real, working software — from high-performance MERN web apps to intelligent machine learning predictive models.</p>
-              <p>As a core developer at the Krishi Mitra Hackathon (August 2025), I engineered farmer-vendor platform modules for crop recommendation, price prediction, disease detection, and land leasing assistance.</p>
+              <h3>Backend development<br /><span className="dimmed">and applied AI.</span></h3>
+              <p>I’m a final-year IT student at Shah and Anchor Kutchhi Engineering College in Mumbai. I enjoy designing APIs with Python and FastAPI, especially figuring out how to organize data and keep each user’s information private.</p>
+              <p>I’m also interested in how AI can help people understand their options. I built a resume matcher that compares a resume with a job description and highlights missing skills. For my final-year project, my team and I are building HireMinds AI, where candidates can practice mock interviews.</p>
             </div>
 
             <div className="about-cards-col">
