@@ -1059,20 +1059,47 @@
     margin-top: 4px;
 }
 
-.hero h1 em {
-    display: inline-block;
-    animation: hero-name-change 520ms cubic-bezier(.22, .7, .25, 1) both;
+.hero-words {
+    display: inline-grid;
+    vertical-align: baseline;
+    color: var(--coral);
+    font-style: italic;
 }
 
-@keyframes hero-name-change {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
+/* Both words share a cell so the wider one always reserves space. */
+.hero-words > span {
+    grid-area: 1 / 1;
+}
+
+.hero-words > span + span {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-words.rotating > span {
+        animation: hero-word-slide 6s ease-in-out infinite;
     }
 
-    to {
+    .hero-words.rotating > span + span {
+        animation-delay: -3s;
+    }
+}
+
+@keyframes hero-word-slide {
+    0%, 42.5%, 100% {
         opacity: 1;
         transform: translateY(0);
+        filter: blur(0);
+    }
+    50% {
+        opacity: 0;
+        transform: translateY(-.35em);
+        filter: blur(3px);
+    }
+    92.5% {
+        opacity: 0;
+        transform: translateY(.35em);
+        filter: blur(3px);
     }
 }
 

@@ -914,7 +914,15 @@ function App() {
             <section className="hero section-pad scroll-reveal" id="intro">
           <div className="hero-main">
             <div className="hero-headline-wrap">
-              <h1>I build <em>what's next.</em><br /><span className="hero-identity">LeZScripts / Lekhit Zambre</span></h1>
+              <h1>
+                Building the{' '}
+                <em className={welcomeExiting ? 'hero-words rotating' : 'hero-words'}>
+                  <span>invisible.</span>
+                  <span aria-hidden="true">backend.</span>
+                </em>
+                <br />
+                <span className="hero-identity">LeZScripts / Lekhit Zambre</span>
+              </h1>
               <strong className="hero-role">Backend Developer &amp; AI Enthusiast</strong>
               <p className="hero-intro">I build APIs, full-stack applications and machine learning solutions using Python, FastAPI and React.</p>
               <p className="hero-availability">Open to full-time opportunities</p>
