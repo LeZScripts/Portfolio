@@ -2,6 +2,28 @@ import { useEffect, useState, useRef } from 'react';
 
 const projects = [
   {
+    id: 4,
+    title: 'Analyze Your Resume',
+    type: 'Resume matching / Machine learning',
+    year: '2026',
+    tags: ['All', 'Digital', 'Data'],
+    desc: 'Compare PDF resumes against a job description, spot missing skills and review past match scores.',
+    tech: ['Python', 'FastAPI', 'MySQL', 'Scikit-learn', 'React.js'],
+    liveUrl: 'https://analyze-your-resume-by-lekhit.vercel.app/',
+    githubUrl: 'https://github.com/LeZScripts/Analyze-your-resume'
+  },
+  {
+    id: 5,
+    title: 'Task Management Dashboard',
+    type: 'Personal productivity / REST API',
+    year: '2026',
+    tags: ['All', 'Digital'],
+    desc: 'Search, filter and complete tasks in a private dashboard. Each account can access only its own tasks.',
+    tech: ['Python', 'FastAPI', 'SQLite', 'JavaScript'],
+    liveUrl: 'https://todo-api-using-fastapi.onrender.com/',
+    githubUrl: 'https://github.com/LeZScripts/Todo-API-Using-FastAPI'
+  },
+  {
     id: 1,
     title: 'LocalMart',
     type: 'Full-stack Marketplace / MERN Stack',
@@ -9,7 +31,7 @@ const projects = [
     tags: ['All', 'Digital'],
     desc: 'Hyperlocal e-commerce platform connecting local merchants with buyers featuring inventory tracking, secure payments, and interactive vendor dashboards.',
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Redux'],
-    githubUrl: 'https://github.com/lezscripts',
+    githubUrl: 'https://github.com/LeZScripts/LocalMart',
     className: 'project-wide'
   },
   {
@@ -20,7 +42,7 @@ const projects = [
     tags: ['All', 'Data'],
     desc: 'Predictive machine learning pipeline forecasting solar power output using atmospheric weather data, Random Forest, and XGBoost regression.',
     tech: ['Python', 'Scikit-learn', 'XGBoost', 'Pandas', 'Streamlit'],
-    githubUrl: 'https://github.com/lezscripts',
+    githubUrl: 'https://github.com/LeZScripts/Solar-Power-Output-Predictor-Using-ML',
     className: ''
   },
   {
@@ -36,7 +58,6 @@ const projects = [
   }
 ];
 
-const services = ['Python / SQL / JavaScript', 'React / Node / Express', 'MongoDB / MySQL', 'Git / GitHub / VS Code'];
 const welcomeMessages = [
   'Hello',
   'नमस्ते',
@@ -159,24 +180,24 @@ function RandomLetterReveal({ text, className = '' }) {
 
 const skillCategories = [
   {
-    name: 'Languages',
-    items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++', 'C', 'HTML5', 'CSS3', 'SQL']
+    name: 'Languages & frontend',
+    items: ['Python', 'SQL', 'React.js', 'JavaScript']
   },
   {
-    name: 'Frontend & UI',
-    items: ['React.js', 'Next.js', 'Redux', 'Tailwind CSS', 'Framer Motion', 'Vite', 'Bootstrap', 'HTML']
+    name: 'Backend & databases',
+    items: ['FastAPI', 'REST APIs', 'CRUD', 'SQLAlchemy ORM', 'Pydantic', 'MySQL', 'SQLite']
   },
   {
-    name: 'Backend & DB',
-    items: ['Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'MySQL', 'REST APIs', 'FastAPI', 'Flask', 'SQLite']
+    name: 'Machine learning',
+    items: ['Scikit-learn', 'TF-IDF', 'Cosine Similarity']
   },
   {
-    name: 'AI / ML & Data',
-    items: ['PyTorch', 'Scikit-learn', 'TensorFlow', 'Pandas', 'NumPy', 'Data Analysis', 'NLP', 'Vector DBs', 'Ollama']
+    name: 'Tools & deployment',
+    items: ['Git', 'GitHub', 'Linux', 'VS Code', 'Jupyter Notebook', 'Swagger UI', 'Render', 'Vercel']
   },
   {
-    name: 'Tools & DevOps',
-    items: ['Git', 'GitHub', 'Docker', 'Linux', 'VS Code', 'Vercel', 'Postman', 'Figma', 'CLI/TUI']
+    name: 'Core concepts',
+    items: ['Object-Oriented Programming', 'Data Structures and Algorithms', 'Database Management Systems', 'Operating Systems', 'Computer Networks']
   }
 ];
 
@@ -706,7 +727,7 @@ function App() {
 
   const handleSlide = (direction) => {
     if (!sliderRef.current) return;
-    const scrollAmount = 380;
+    const scrollAmount = sliderRef.current.firstElementChild.offsetWidth + 24;
     sliderRef.current.scrollBy({
       left: direction === 'left' ? -scrollAmount : scrollAmount,
       behavior: 'smooth'
@@ -764,29 +785,8 @@ function App() {
     }, { threshold: 0.12 });
     projectCards.forEach((card) => cardObserver.observe(card));
 
-    const handleScrollHorizontal = () => {
-      const workSection = document.getElementById('work');
-      const track = sliderRef.current;
-      if (!workSection || !track) return;
-
-      const rect = workSection.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const totalDistance = windowHeight + rect.height;
-      const currentPos = windowHeight - rect.top;
-      const progress = Math.min(Math.max(currentPos / totalDistance, 0), 1);
-
-      const maxScrollLeft = track.scrollWidth - track.clientWidth;
-      if (maxScrollLeft > 0) {
-        track.scrollLeft = progress * maxScrollLeft;
-      }
-    };
-
-    window.addEventListener('scroll', handleScrollHorizontal, { passive: true });
-
-    return () => {
-      cardObserver.disconnect();
-      window.removeEventListener('scroll', handleScrollHorizontal);
-    };
+    if (sliderRef.current) sliderRef.current.scrollLeft = 0;
+    return () => cardObserver.disconnect();
   }, [filter, currentPage]);
 
   async function handleSubmit(event) {
@@ -910,7 +910,7 @@ function App() {
           <div className="about-stats-grid">
             <div className="stat-card">
               <div className="stat-num">
-                <CounterNumber target={3} suffix="+" />
+                <CounterNumber target={projects.length} suffix="+" />
               </div>
               <div className="stat-label">PROJECTS SHIPPED</div>
             </div>
@@ -946,7 +946,7 @@ function App() {
               <div className="about-mini-card">
                 <span className="mini-card-tag">TECHNICAL SKILLS</span>
                 <div className="about-pills">
-                  {['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Python', 'SQL', 'MySQL', 'Scikit-Learn', 'Git', 'HTML/CSS'].map(pill => (
+                  {['Python', 'SQL', 'FastAPI', 'SQLAlchemy ORM', 'Pydantic', 'React.js', 'MySQL', 'SQLite', 'Scikit-learn', 'Git'].map(pill => (
                     <span className="about-pill" key={pill}>{pill}</span>
                   ))}
                 </div>
@@ -1007,11 +1007,11 @@ function App() {
                 >
                   <div className="project-image-wrap">
                     <div className={`project-visual project-visual-${project.id}`}>
-                      <span className="visual-topline">LEZ / SYS 0{project.id}</span>
-                      <span className="visual-symbol">{project.id === 1 ? '↗' : project.id === 2 ? '∿' : '✳'}</span>
+                      <span className="visual-topline">LEZ / SYS 0{index + 1}</span>
+                      <span className="visual-symbol">{project.id === 4 ? '≋' : project.id === 5 ? '✓' : project.id === 1 ? '↗' : project.id === 2 ? '∿' : '✳'}</span>
                     </div>
                     <span className="project-index">0{index + 1}</span>
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="project-action-link" aria-label={`View ${project.title} on GitHub`}>
+                    <a href={project.liveUrl || project.githubUrl} target="_blank" rel="noopener noreferrer" className="project-action-link" aria-label={`View ${project.title} ${project.liveUrl ? "live" : "on GitHub"}`}>
                       <Arrow />
                     </a>
                   </div>
@@ -1028,6 +1028,12 @@ function App() {
                         <span className="tech-pill" key={t}>{t}</span>
                       ))}
                     </div>
+                    {project.liveUrl && (
+                      <div className="project-links">
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                      </div>
+                    )}
                   </div>
                 </article>
               ))}
