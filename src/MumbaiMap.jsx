@@ -73,6 +73,53 @@ export default function MumbaiMap({ onClose }) {
     };
   }, [data, flight]);
 
+  useEffect(() => {
+    if (!arrived) return;
+    const svg = map.current;
+    const beacon = svg.querySelector('.atlas-beacon');
+    const wards = [...svg.querySelectorAll('.atlas-city path')];
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    let animation;
+
+    function nextBlink() {
+      const delay = 2000 + Math.random() * 1000;
+      animation = beacon.animate(
+        [{ opacity: 0 }, { opacity: 1, offset: 0.14 }, { opacity: 1, offset: 0.68 }, { opacity: 0 }],
+        { duration: delay, fill: 'forwards' }
+      );
+      timer = setTimeout(() => {
+        const area = wards[Math.floor(Math.random() * wards.length)];
+        const box = area.getBBox();
+        for (let i = 0; i < 60; i++) {
+          const x = box.x + Math.random() * box.width;
+          const y = box.y + Math.random() * box.height;
+          if (area.isPointInFill(new DOMPoint(x, y))) {
+            beacon.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+            break;
+          }
+        }
+        nextBlink();
+      }, delay);
+    }
+
+    function reset() {
+      clearTimeout(timer);
+      animation?.cancel();
+      beacon.removeAttribute('transform');
+    }
+    function syncMotion() {
+      reset();
+      if (!motion.matches) nextBlink();
+    }
+    syncMotion();
+    motion.addEventListener('change', syncMotion);
+    return () => {
+      motion.removeEventListener('change', syncMotion);
+      reset();
+    };
+  }, [arrived]);
+
   return createPortal(
     <dialog ref={modal} className="atlas" aria-labelledby="atlas-title" onCancel={onClose}
       onClick={event => { if (event.target === modal.current) onClose(); }}>
@@ -94,9 +141,11 @@ export default function MumbaiMap({ onClose }) {
                     onClick={() => setWard(name)}><title>Ward {name}</title></path>
                 ))}
               </g>
-              <g className="atlas-pin" pointerEvents="none">
-                <circle className="atlas-pulse" r="12" fill="none" stroke="currentColor" />
-                <circle r="5" fill="currentColor" stroke="#fff" strokeWidth="2" />
+              <g className="atlas-beacon" pointerEvents="none" aria-hidden="true">
+                <g className="atlas-pin">
+                  <circle className="atlas-pulse" r="12" fill="none" stroke="currentColor" />
+                  <circle r="4" fill="currentColor" stroke="#fff" strokeWidth="1.5" />
+                </g>
               </g>
             </svg>
           )}
