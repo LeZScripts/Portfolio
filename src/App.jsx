@@ -1,5 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 
+import MumbaiMap from './MumbaiMap';
+
 const homeSections = ['intro', 'about', 'skills', 'work', 'contact'];
 
 const projects = [
@@ -85,6 +87,7 @@ const mumbaiTime = new Intl.DateTimeFormat('en-US', {
 });
 
 function MumbaiClock() {
+  const [showMap, setShowMap] = useState(false);
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -94,11 +97,15 @@ function MumbaiClock() {
 
   return (
     <div className="mumbai-clock">
-      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
-      Mumbai, India · <time dateTime={now.toISOString()}>{mumbaiTime.format(now)} IST</time>
+      <button className="map-trigger" type="button" aria-haspopup="dialog" aria-label="Explore Mumbai, India on a map" onClick={() => setShowMap(true)}>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        Mumbai, India
+      </button>
+      {showMap && <MumbaiMap onClose={() => setShowMap(false)} />}
+      · <time dateTime={now.toISOString()}>{mumbaiTime.format(now)} IST</time>
     </div>
   );
 }

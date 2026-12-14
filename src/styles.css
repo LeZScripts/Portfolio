@@ -28,7 +28,7 @@
         border-radius: 50%;
         pointer-events: none;
         z-index: 9999;
-        transition: transform 0.04s ease-out, scale 0.2s ease, background-color 0.2s ease, width 0.2s ease, height 0.2s ease;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
         box-shadow: 0 0 12px rgba(216, 243, 107, 0.85);
     }
 
@@ -42,11 +42,10 @@
         border-radius: 50%;
         pointer-events: none;
         z-index: 9998;
-        transition: transform 0.16s cubic-bezier(0.1, 0.7, 0.1, 1), width 0.22s ease, height 0.22s ease, top 0.22s ease, left 0.22s ease, border-color 0.2s ease, background-color 0.2s ease;
+        transition: width 0.22s ease, height 0.22s ease, top 0.22s ease, left 0.22s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .custom-cursor-dot.hovered {
-        scale: 2.2;
         background-color: var(--coral);
         box-shadow: 0 0 16px rgba(255, 117, 95, 0.95);
     }
