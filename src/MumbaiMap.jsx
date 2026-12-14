@@ -20,15 +20,11 @@ export default function MumbaiMap({ onClose }) {
   const modal = useRef(null);
   const map = useRef(null);
   const [data, setData] = useState(null);
-  const [failed, setFailed] = useState(false);
   const [arrived, setArrived] = useState(false);
-  const [flight, setFlight] = useState(0);
-  const [ward, setWard] = useState('');
-
   useEffect(() => {
     const dialog = modal.current;
     dialog.showModal();
-    loadLayers().then(setData, () => setFailed(true));
+    loadLayers().then(setData, () => dialog.close());
     return () => dialog.close();
   }, []);
 
@@ -71,7 +67,7 @@ export default function MumbaiMap({ onClose }) {
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
     };
-  }, [data, flight]);
+  }, [data]);
 
   useEffect(() => {
     if (!arrived) return;
@@ -121,51 +117,31 @@ export default function MumbaiMap({ onClose }) {
   }, [arrived]);
 
   return createPortal(
-    <dialog ref={modal} className="atlas" aria-labelledby="atlas-title" onCancel={onClose}
-      onClick={event => { if (event.target === modal.current) onClose(); }}>
-      <div className="atlas-panel">
-        <header>
-          <div>
-            <h2 id="atlas-title">Mumbai, India</h2>
-            <span>19.0760° N · 72.8777° E</span>
-          </div>
-          <button type="button" aria-label="Close map" onClick={onClose}>×</button>
-        </header>
-        <div className="atlas-stage">
-          {!data ? <p>{failed ? 'Map unavailable. Reopen to retry.' : 'Loading map…'}</p> : (
-            <svg ref={map} aria-label="World map zooming into Mumbai’s administrative wards" role="img">
-              <path className="atlas-world" d={data[0][0][1]} fillRule="evenodd" />
-              <g className="atlas-city" style={{pointerEvents: arrived ? 'auto' : 'none'}}>
-                {data[1].map(([name, path]) => (
-                  <path key={name} d={path} fillRule="evenodd" className={ward === name ? 'selected' : ''}
-                    onClick={() => setWard(name)}><title>Ward {name}</title></path>
-                ))}
+    <dialog ref={modal} className="atlas" aria-label="Mumbai" onClose={() => { if (!modal.current?.open) onClose(); }}>
+      <button type="button" className="atlas-stage" aria-label="Close Mumbai map" onClick={onClose}>
+        {data && (
+          <svg ref={map} aria-hidden="true">
+            <metadata>
+              World outlines: Natural Earth. Mumbai: BMC administrative wards by Sanjana,
+              simplified and reprojected from https://github.com/sanjanakrishnan/mumbai_spatial_data/blob/main/BMC_admin_wards.geojson
+              under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+            </metadata>
+            <path className="atlas-world" d={data[0][0][1]} fillRule="evenodd" />
+            <g className="atlas-city">
+              {data[1].map(([name, path]) => (
+                <path key={name} d={path} fillRule="evenodd" />
+              ))}
+            </g>
+            <g className="atlas-beacon">
+              <g className="atlas-pin">
+                <circle className="atlas-pulse" r="12" fill="none" stroke="currentColor" />
+                <circle r="4" fill="currentColor" stroke="#fff" strokeWidth="1.5" />
               </g>
-              <g className="atlas-beacon" pointerEvents="none" aria-hidden="true">
-                <g className="atlas-pin">
-                  <circle className="atlas-pulse" r="12" fill="none" stroke="currentColor" />
-                  <circle r="4" fill="currentColor" stroke="#fff" strokeWidth="1.5" />
-                </g>
-              </g>
-            </svg>
-          )}
-          {arrived && <span className="atlas-sea">Arabian Sea</span>}
-        </div>
-        <footer>
-          {arrived ? (
-            <select aria-label="Highlight a Mumbai ward" value={ward} onChange={event => setWard(event.target.value)}>
-              <option value="">Explore wards</option>
-              {data[1].map(([name]) => <option key={name} value={name}>Ward {name}</option>)}
-            </select>
-          ) : <span>{failed ? 'Offline' : 'World → Mumbai'}</span>}
-          {data && <button className="atlas-replay" type="button" onClick={() => {
-            setWard('');
-            setArrived(false);
-            setFlight(value => value + 1);
-          }}>↻ Replay</button>}
-        </footer>
-        <small>Natural Earth · Adapted <a href="https://github.com/sanjanakrishnan/mumbai_spatial_data/blob/main/BMC_admin_wards.geojson" target="_blank" rel="noreferrer">BMC wards by Sanjana</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></small>
-      </div>
+            </g>
+          </svg>
+        )}
+        <span className="atlas-label">Mumbai</span>
+      </button>
     </dialog>, document.body
   );
 }
