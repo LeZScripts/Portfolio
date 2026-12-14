@@ -770,7 +770,7 @@ function App() {
     const isLastMessage = welcomeIndex === welcomeMessages.length - 1;
     const leaveTimer = setTimeout(() => {
       if (!isLastMessage) setWelcomeLeaving(true);
-    }, 350);
+    }, 770);
     const changeTimer = setTimeout(() => {
       if (isLastMessage) {
         setWelcomeExiting(true);
@@ -778,7 +778,7 @@ function App() {
         setWelcomeLeaving(false);
         setWelcomeIndex((currentIndex) => currentIndex + 1);
       }
-    }, isLastMessage ? 600 : 480);
+    }, isLastMessage ? 1140 : 900);
     return () => {
       clearTimeout(leaveTimer);
       clearTimeout(changeTimer);
