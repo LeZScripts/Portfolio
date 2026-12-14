@@ -4,6 +4,16 @@ const homeSections = ['intro', 'about', 'skills', 'work', 'contact'];
 
 const projects = [
   {
+    id: 6,
+    title: 'HireMinds AI',
+    type: 'Final Year Major Project · Team Project',
+    year: '2026',
+    tags: ['All', 'Digital', 'Data'],
+    desc: 'Our team built a recruitment platform that matches resumes to jobs, explains candidate rankings and lets applicants practice with AI mock interviews.',
+    tech: ['Python', 'FastAPI', 'MySQL', 'React', 'Gemini'],
+    githubUrl: 'https://github.com/YashThombare02/HireMinds-AI'
+  },
+  {
     id: 4,
     title: 'Analyze Your Resume',
     type: 'Resume matching / Machine learning',
@@ -68,6 +78,30 @@ const welcomeMessages = [
   'こんにちは',
   'Welcome | स्वागत है'
 ];
+
+const mumbaiTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+});
+
+function MumbaiClock() {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="mumbai-clock">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+      Mumbai, India · <time dateTime={now.toISOString()}>{mumbaiTime.format(now)} IST</time>
+    </div>
+  );
+}
 
 function Arrow({ direction = 'up-right' }) {
   return <span className={`arrow arrow-${direction}`} aria-hidden="true">{direction === 'left' ? '←' : '↗'}</span>;
@@ -898,10 +932,9 @@ function App() {
               <strong className="hero-role">Backend Developer &amp; AI Enthusiast</strong>
               <p className="hero-intro">I build APIs, full-stack applications and machine learning solutions using Python, FastAPI and React.</p>
               <p className="hero-availability">Open to full-time opportunities</p>
-              <div className="hero-resume">
-                <a href="/Lekhit-Zambre-Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
-                <a href="/Lekhit-Zambre-Resume.pdf" download>Download Resume ↓</a>
-              </div>
+              <MumbaiClock />
+              <a className="hero-cv" href="/Lekhit-Zambre-Resume.pdf" target="_blank" rel="noopener noreferrer"
+                aria-label="View CV (PDF, opens in a new tab)">CV</a>
             </div>
             <div
               className="hero-photo-wrap"
@@ -1042,7 +1075,7 @@ function App() {
                   <div className="project-image-wrap">
                     <div className={`project-visual project-visual-${project.id}`}>
                       <span className="visual-topline">LEZ / SYS 0{index + 1}</span>
-                      <span className="visual-symbol">{project.id === 4 ? '≋' : project.id === 5 ? '✓' : project.id === 1 ? '↗' : project.id === 2 ? '∿' : '✳'}</span>
+                      <span className="visual-symbol">{project.id === 6 ? '◎' : project.id === 4 ? '≋' : project.id === 5 ? '✓' : project.id === 1 ? '↗' : project.id === 2 ? '∿' : '✳'}</span>
                     </div>
                     <span className="project-index">0{index + 1}</span>
                     <a href={project.liveUrl || project.githubUrl} target="_blank" rel="noopener noreferrer" className="project-action-link" aria-label={`View ${project.title} ${project.liveUrl ? "live" : "on GitHub"}`}>
@@ -1062,12 +1095,12 @@ function App() {
                         <span className="tech-pill" key={t}>{t}</span>
                       ))}
                     </div>
-                    {project.liveUrl && (
-                      <div className="project-links">
+                    <div className="project-links">
+                      {project.liveUrl && (
                         <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      </div>
-                    )}
+                      )}
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
                   </div>
                 </article>
               ))}
