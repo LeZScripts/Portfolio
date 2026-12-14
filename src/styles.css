@@ -1608,9 +1608,6 @@ h2 em {
     flex-wrap: wrap;
     gap: 6px;
     align-self: flex-start;
-    padding: 8px 10px;
-    border: 1px solid var(--coral);
-    border-radius: 10px;
     font: 500 clamp(11px, 2.9vw, 14px)/1.4 'DM Mono', monospace;
 }
 
@@ -1623,21 +1620,20 @@ h2 em {
     font-variant-numeric: tabular-nums;
 }
 
-.hero-cv {
+.hero-resume-link {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 28px;
-    border-radius: 24px;
-    font-weight: 700;
-    background: var(--coral);
-    color: var(--paper);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-.hero-cv:is(:hover, :focus-visible) {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
+.hero-resume-link:is(:hover, :focus-visible) {
+    color: var(--ink);
 }
 
 .hero-intro {

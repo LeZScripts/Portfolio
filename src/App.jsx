@@ -933,8 +933,8 @@ function App() {
               <p className="hero-intro">I build APIs, full-stack applications and machine learning solutions using Python, FastAPI and React.</p>
               <p className="hero-availability">Open to full-time opportunities</p>
               <MumbaiClock />
-              <a className="hero-cv" href="/Lekhit-Zambre-Resume.pdf" target="_blank" rel="noopener noreferrer"
-                aria-label="View CV (PDF, opens in a new tab)">CV</a>
+              <a className="hero-resume-link" href="/Lekhit-Zambre-Resume.pdf" target="_blank" rel="noopener noreferrer"
+                aria-label="View Resume (PDF, opens in a new tab)">Resume</a>
             </div>
             <div
               className="hero-photo-wrap"
