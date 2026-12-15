@@ -934,11 +934,11 @@ function App() {
               className="hero-photo-wrap"
               style={{
                 opacity: Math.max(1 - scrollOffset / 280, 0),
-                filter: `blur(${Math.min(scrollOffset / 6, 32)}px) brightness(${Math.max(1 - scrollOffset / 300, 0.15)})`,
+                filter: `brightness(${Math.max(1 - scrollOffset / 300, 0.15)})`,
                 transform: `translateY(-${scrollOffset * 0.35}px) scale(${1 + scrollOffset / 600})`
               }}
             >
-              <img src="/profile.png" alt="Lekhit Zambre" className="hero-profile-img" />
+              <img src="/profile.png?v=photoroom" alt="Lekhit Zambre" className="hero-profile-img" />
               <div
                 className="smoke-puff-layer"
                 style={{
