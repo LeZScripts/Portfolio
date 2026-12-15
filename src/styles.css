@@ -3263,22 +3263,6 @@ body::before {
     background: linear-gradient(135deg, #753725, #191416);
 }
 
-/* Native snapping preserves touch momentum and horizontal gallery swipes. */
-@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-    html:has(#work) {
-        scroll-snap-type: y mandatory;
-    }
-
-    #top > section {
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-    }
-
-    .site-shell:has(#work) > .footer {
-        scroll-snap-align: end;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 }

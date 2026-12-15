@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react';
-import { enableSectionScroll } from './sectionScroll.js';
 
 import MumbaiMap from './MumbaiMap';
 
@@ -715,11 +714,14 @@ function App() {
 
   const filteredProjects = filter === 'All' ? projects : projects.filter((project) => project.tags.includes(filter));
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
-    window.scrollTo(0, 0);
+    if (window.location.hash === '#work') {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
 
   useEffect(() => {
@@ -790,11 +792,6 @@ function App() {
   const [cursorHovered, setCursorHovered] = useState(false);
   const sliderRef = useRef(null);
 
-  useEffect(() => {
-    if (!welcomeExiting || currentPage !== 'home') return;
-    return enableSectionScroll(homeSections.map(id => document.getElementById(id)));
-  }, [welcomeExiting, currentPage]);
-
   // Give each horizontal pixel a vertical pixel of page travel. Native scrolling
   // handles momentum, reverse scrolling and leaving either end of the section.
   useLayoutEffect(() => {
@@ -819,7 +816,10 @@ function App() {
       // Keep arrow buttons, focus changes and touch swipes in sync with the page.
       if (!distance || track.scrollLeft === lastLeft) return;
       lastLeft = track.scrollLeft;
-      window.scrollBy({ top: lastLeft - progress(), behavior: 'instant' });
+      // Ignore carousel restoration or layout changes outside the pinned section.
+      const position = progress();
+      if (position < -1 || position > distance + 1) return;
+      window.scrollBy({ top: lastLeft - position, behavior: 'instant' });
     }
 
     function measure() {
