@@ -1034,8 +1034,8 @@
 
 .scroll-reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 700ms ease, transform 700ms cubic-bezier(.22, .7, .25, 1);
+    transform: translateY(14px);
+    transition: opacity 450ms ease, transform 450ms ease-out;
 }
 
 .scroll-reveal.is-visible {
@@ -1339,7 +1339,7 @@ button {
 }
 
 .site-shell {
-    overflow: hidden;
+    overflow: clip;
 }
 
 .section-pad {
@@ -1744,6 +1744,31 @@ h2 {
     background: transparent !important;
 }
 
+.work-scroll::after {
+    content: '';
+    display: block;
+    height: var(--travel, 0px);
+}
+
+.work-scroll.is-pinned .work {
+    position: sticky;
+}
+
+.work-scroll.is-pinned .project-slider-track {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+}
+
+.work-scroll.is-pinned .project-card.compact-card {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s !important;
+}
+
+.work-scroll.is-pinned .project-card.compact-card:hover {
+    transform: translateY(-6px);
+}
+
 .work-header-row {
     display: flex;
     justify-content: space-between;
@@ -1849,7 +1874,7 @@ h2 {
 
 /* Compact Glassmorphic Card */
 .project-card.compact-card {
-    flex: 0 0 clamp(300px, 30vw, 400px);
+    flex: 0 0 min(100%, clamp(300px, 30vw, 400px));
     scroll-snap-align: start;
     background: rgba(14, 20, 16, 0.78);
     border: 1px solid rgba(255, 95, 64, 0.22);
@@ -3236,4 +3261,24 @@ body::before {
 
 .project-visual-6 {
     background: linear-gradient(135deg, #753725, #191416);
+}
+
+/* Native snapping preserves touch momentum and horizontal gallery swipes. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    html:has(#work) {
+        scroll-snap-type: y mandatory;
+    }
+
+    #top > section {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    .site-shell:has(#work) > .footer {
+        scroll-snap-align: end;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
 }
