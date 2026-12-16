@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react';
 
+import { enableSectionScroll } from './sectionScroll.js';
 import MumbaiMap from './MumbaiMap';
 
 const homeSections = ['intro', 'about', 'skills', 'work', 'contact'];
@@ -702,6 +703,35 @@ function BeyondCodingPage() {
   );
 }
 
+function ProjectCard({ project }) {
+  const dialog = useRef(null);
+  const titleId = `project-${project.id}`;
+  return (
+    <article className="project-card">
+      <h3>
+        <button type="button" className="project-open" aria-haspopup="dialog"
+          onClick={() => dialog.current.showModal()}>
+          {project.title}
+        </button>
+      </h3>
+      <p className="project-stack">{project.tech.join(' · ')}</p>
+      <div className="project-links">
+        {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
+        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      <dialog ref={dialog} className="project-details" aria-labelledby={titleId}
+        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+        <div>
+          <button type="button" aria-label="Close description" onClick={() => dialog.current.close()}>×</button>
+          <h3 id={titleId}>{project.title}</h3>
+          <small>{project.type} · {project.year}</small>
+          <p>{project.desc}</p>
+        </div>
+      </dialog>
+    </article>
+  );
+}
+
 function App() {
   const [welcomeIndex, setWelcomeIndex] = useState(0);
   const [welcomeLeaving, setWelcomeLeaving] = useState(false);
@@ -790,86 +820,10 @@ function App() {
 
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
   const [cursorHovered, setCursorHovered] = useState(false);
-  const sliderRef = useRef(null);
-
-  // Give each horizontal pixel a vertical pixel of page travel. Native scrolling
-  // handles momentum, reverse scrolling and leaving either end of the section.
-  useLayoutEffect(() => {
-    const track = sliderRef.current;
-    if (!track) return;
-    const section = track.closest('.work-scroll');
-    const panel = track.closest('.work');
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let distance = 0;
-    let inset = 0;
-    let lastLeft = 0;
-    const progress = () => inset - section.getBoundingClientRect().top;
-
-    function followPage() {
-      if (!distance) return;
-      const left = Math.max(0, Math.min(distance, progress()));
-      if (Math.abs(track.scrollLeft - left) > 0.5) track.scrollLeft = left;
-      lastLeft = track.scrollLeft;
-    }
-
-    function followTrack() {
-      // Keep arrow buttons, focus changes and touch swipes in sync with the page.
-      if (!distance || track.scrollLeft === lastLeft) return;
-      lastLeft = track.scrollLeft;
-      // Ignore carousel restoration or layout changes outside the pinned section.
-      const position = progress();
-      if (position < -1 || position > distance + 1) return;
-      window.scrollBy({ top: lastLeft - position, behavior: 'instant' });
-    }
-
-    function measure() {
-      const first = track.firstElementChild;
-      const last = track.lastElementChild;
-      const overflow = first ? last.offsetLeft - first.offsetLeft + last.offsetWidth - track.clientWidth : 0;
-      distance = motion.matches ? 0 : Math.max(0, overflow);
-      inset = Math.min(0, window.innerHeight - panel.offsetHeight + 60);
-      section.style.setProperty('--travel', distance + 'px');
-      panel.style.top = inset + 'px';
-      section.classList.toggle('is-pinned', distance > 0);
-      followPage();
-    }
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(panel);
-    observer.observe(track);
-    if (track.firstElementChild) observer.observe(track.firstElementChild);
-    window.addEventListener('resize', measure);
-    motion.addEventListener('change', measure);
-    window.addEventListener('scroll', followPage, { passive: true });
-    track.addEventListener('scroll', followTrack, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', measure);
-      motion.removeEventListener('change', measure);
-      window.removeEventListener('scroll', followPage);
-      track.removeEventListener('scroll', followTrack);
-    };
-  }, [filter, currentPage]);
-
-  function changeFilter(item) {
-    if (item === filter) return;
-    const track = sliderRef.current;
-    const panel = track.closest('.work');
-    const start = panel.parentElement.getBoundingClientRect().top - parseFloat(panel.style.top || 0);
-    if (start < 0) window.scrollBy({ top: start, behavior: 'instant' });
-    track.scrollTo({ left: 0, behavior: 'instant' });
-    setFilter(item);
-  }
-
-  const handleSlide = (direction) => {
-    if (!sliderRef.current) return;
-    const scrollAmount = sliderRef.current.firstElementChild.offsetWidth + 24;
-    sliderRef.current.scrollBy({
-      left: direction === 'left' ? -scrollAmount : scrollAmount,
-      behavior: 'smooth'
-    });
-  };
+  useEffect(() => {
+    if (!welcomeExiting || currentPage !== 'home') return;
+    return enableSectionScroll(homeSections.map(id => document.getElementById(id)));
+  }, [welcomeExiting, currentPage]);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -910,21 +864,6 @@ function App() {
       return () => observer.disconnect();
     }
   }, [currentPage]);
-
-  useEffect(() => {
-    const projectCards = document.querySelectorAll('.project-card');
-    const cardObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('slide-in-active');
-        }
-      });
-    }, { threshold: 0.12 });
-    projectCards.forEach((card) => cardObserver.observe(card));
-
-
-    return () => cardObserver.disconnect();
-  }, [filter, currentPage]);
 
   return (
     <div className="site-shell">
@@ -1111,69 +1050,18 @@ function App() {
           </div>
         </section>
 
-        <section className="work-scroll" id="work">
-          <div className="work section-pad">
-            <div className="work-header-row">
-              <div>
-                <div className="about-ghost-num">03</div>
-                <h2 className="work-main-title"><RandomLetterReveal text="FEATURED WORK" /></h2>
-                <div className="about-subtitle-tag">[ PROJECTS &amp; MODELS ]</div>
-              </div>
-              <div className="work-controls-row">
-                <div className="filter-row" role="group" aria-label="Filter projects">
-                  {['All', 'Digital', 'Data'].map((item) => (
-                    <button key={item} className={filter === item ? 'filter active' : 'filter'} onClick={() => changeFilter(item)}>{item}</button>
-                  ))}
-                </div>
-                <div className="slider-nav-btns">
-                  <button className="slider-btn" onClick={() => handleSlide('left')} aria-label="Slide left">←</button>
-                  <button className="slider-btn" onClick={() => handleSlide('right')} aria-label="Slide right">→</button>
-                </div>
-              </div>
+        <section className="work section-pad scroll-reveal" id="work">
+          <div className="work-header-row">
+            <h2 className="work-main-title"><RandomLetterReveal text="FEATURED WORK" /></h2>
+            <div className="filter-row" role="group" aria-label="Filter projects">
+              {['All', 'Digital', 'Data'].map(item => (
+                <button key={item} className={filter === item ? 'filter active' : 'filter'}
+                  aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>
+              ))}
             </div>
-
-            <div className="project-slider-wrapper">
-              <div className="project-slider-track" ref={sliderRef}>
-                {filteredProjects.map((project, index) => (
-                  <article
-                    className="project-card compact-card"
-                    key={project.id}
-                    style={{ transitionDelay: `${index * 0.15}s` }}
-                  >
-                    <div className="project-image-wrap">
-                      <div className={`project-visual project-visual-${project.id}`}>
-                        <span className="visual-topline">LEZ / SYS 0{index + 1}</span>
-                        <span className="visual-symbol">{project.id === 6 ? '◎' : project.id === 4 ? '≋' : project.id === 5 ? '✓' : project.id === 1 ? '↗' : project.id === 2 ? '∿' : '✳'}</span>
-                      </div>
-                      <span className="project-index">0{index + 1}</span>
-                      <a href={project.liveUrl || project.githubUrl} target="_blank" rel="noopener noreferrer" className="project-action-link" aria-label={`View ${project.title} ${project.liveUrl ? "live" : "on GitHub"}`}>
-                        <Arrow />
-                      </a>
-                    </div>
-
-                    <div className="project-card-body">
-                      <div className="project-card-header">
-                        <h3 className="project-title">{project.title}</h3>
-                        <span className="project-year-badge">{project.year}</span>
-                      </div>
-                      <p className="project-type-subtitle">{project.type}</p>
-                      <p className="project-desc-short">{project.desc}</p>
-                      <div className="project-tech-pills">
-                        {project.tech.map((t) => (
-                          <span className="tech-pill" key={t}>{t}</span>
-                        ))}
-                      </div>
-                      <div className="project-links">
-                        {project.liveUrl && (
-                          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-                        )}
-                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
+          </div>
+          <div className="work-grid">
+            {filteredProjects.map(project => <ProjectCard key={project.id} project={project} />)}
           </div>
         </section>
 
