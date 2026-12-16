@@ -1882,3 +1882,85 @@ html:has(.project-details[open]) { overflow: hidden; }
     #top > section[id] { scroll-snap-align: start; scroll-snap-stop: always; }
     .site-shell:has(#work) > .footer { scroll-snap-align: end; }
 }
+
+/* Contact layout */
+.contact {
+    gap: clamp(32px, 5vw, 84px);
+    padding-bottom: 42px;
+}
+
+.contact-heading h2 {
+    font-size: clamp(36px, 10vw, 76px);
+}
+
+.contact-card {
+    width: min(100%, 480px);
+    min-width: 0;
+    justify-self: center;
+    display: grid;
+    gap: 16px;
+    padding: clamp(20px, 2.4vw, 34px);
+    border: 1px solid #ffffff21;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #211613, #101411 42%);
+    text-align: left;
+}
+
+.contact-card h3 {
+    margin: 0 0 4px;
+    font: 700 clamp(20px, 2vw, 26px)/1.2 'Syne', sans-serif;
+    letter-spacing: -.04em;
+}
+
+.contact-card h3 span, .contact-card a { color: var(--coral); }
+.contact-card a { text-decoration: underline; }
+
+.contact-card label {
+    display: grid;
+    gap: 7px;
+    color: #dbdedc;
+    font: 13px 'DM Mono', monospace;
+}
+
+.contact-card :is(input:not([hidden]), textarea) {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 1px solid #ffffff24;
+    border-radius: 10px;
+    background: #080b09;
+    color: white;
+    font: 16px/1.4 system-ui, sans-serif;
+    resize: vertical;
+    overscroll-behavior: contain;
+}
+
+.contact-card :is(input, textarea, button):focus-visible {
+    outline: 2px solid var(--coral);
+    outline-offset: 2px;
+}
+
+.contact-card button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--coral);
+    color: #130b08;
+    font: 600 15px system-ui, sans-serif;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 18px;
+}
+
+.contact-card button span { font-size: 20px; }
+.contact-card button:hover { background: #ff826a; }
+.contact-card button:disabled { opacity: .65; }
+.contact-card [role="status"] { font-size: 14px; }
+.contact-card [role="status"]:empty { display: none; }
+
+@media (min-width: 900px) {
+    .contact { grid-template-columns: minmax(0, 1fr) minmax(360px, 42%); }
+    .contact-heading { text-align: left; }
+    .contact-heading h2 { font-size: min(5.4vw, 88px); }
+    .contact-heading .social-pill-grid { justify-content: flex-start; }
+}

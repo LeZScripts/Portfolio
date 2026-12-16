@@ -1,3 +1,4 @@
+import ContactCard from './ContactCard';
 import SkillIcon from './SkillIcon';
 import { useEffect, useLayoutEffect, useState, useRef } from 'react';
 
@@ -584,6 +585,7 @@ function App() {
               </div>
             </div>
           </div>
+          <ContactCard />
         </section>
       </main>
       <footer className="footer section-pad scroll-reveal"><span>© 2026 LeZScripts / Lekhit Zambre</span><div><a href="#top">Back to top <Arrow direction="left" /></a></div></footer>
