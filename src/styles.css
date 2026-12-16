@@ -2950,64 +2950,142 @@ body::before {
     html { scroll-behavior: auto; }
 }
 
-.work-grid {
+.project-web {
+    position: relative;
+    width: min(100%, 1380px);
+    height: clamp(380px, min(46vw, 100svh - 260px), 700px);
+    margin: 0 auto;
+}
+
+.web-strands {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    fill: none;
+    stroke: rgba(236, 226, 211, .34);
+}
+
+.web-strands path, .web-strands line {
+    vector-effect: non-scaling-stroke;
+}
+
+.web-strands circle {
+    stroke: none;
+    fill: #e4dace;
+}
+
+.web-strands .lit line {
+    stroke: var(--coral);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 4px #ff4828);
+}
+
+.web-hub {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-    gap: 16px;
+    place-items: center;
+    width: clamp(70px, 7.4vw, 112px);
+    aspect-ratio: 1;
+    border: 2px solid var(--coral);
+    border-radius: 50%;
+    background: var(--paper);
 }
 
-@media (min-width: 1060px) {
-    .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.web-hub img { width: 58%; }
+
+.web-node {
+    position: absolute;
+    width: 21%;
 }
 
-.project-card, .project-details {
+.web-node.left { margin-left: -21%; }
+
+.project-open {
+    position: relative;
+    display: block;
+    width: 100%;
+    transform: translateY(-50%);
+    min-height: 48px;
+    padding: 8px clamp(14px, 1.6vw, 26px);
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    font: 600 clamp(16px, 1.72vw, 27px)/1.15 'Space Grotesk', sans-serif;
+    letter-spacing: -.025em;
+    text-align: left;
+    text-wrap: balance;
+}
+
+.left .project-open { text-align: right; padding-left: 0; }
+.right .project-open { padding-right: 0; }
+
+.project-open::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--coral);
+    box-shadow: 0 0 14px #ff4828aa;
+}
+
+.left .project-open::before { left: 100%; }
+.project-open:is(:hover, :focus-visible) { color: var(--coral); }
+.project-open:is(:hover, :focus-visible)::before { box-shadow: 0 0 20px 3px #ff4828; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .web-strands path { animation: web-breathe 5s ease-in-out infinite alternate; }
+    .web-strands path:nth-child(even) { animation-delay: -2.5s; }
+    .project-open, .web-strands line { transition: color .2s, stroke .2s; }
+}
+
+@keyframes web-breathe {
+    from { opacity: .68; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 800px) {
+    .project-web { height: auto; border-top: 1px solid var(--line); }
+    .web-strands, .web-hub { display: none; }
+    .project-web .web-node {
+        position: static;
+        width: 100%;
+        margin: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .web-node .project-open {
+        transform: none;
+        padding: 18px 0 18px 24px;
+        text-align: left;
+        font-size: 18px;
+    }
+    .web-node .project-open::before { left: 6px; width: 8px; height: 8px; }
+}
+
+.project-details {
     border: 1px solid var(--line);
     background: #0e1410;
     border-radius: 18px;
     color: var(--ink);
 }
 
-.project-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: clamp(18px, 2vw, 28px);
-    transition: border-color .2s, background .2s;
-}
-
-.project-card:is(:hover, :focus-within) {
-    border-color: var(--coral);
-    background: #161915;
-}
-
-.project-card h3 {
+.project-details h3 {
     margin: 0;
     font: 700 clamp(18px, 1.6vw, 23px)/1.25 'Syne', sans-serif;
 }
 
-.project-open {
-    background: none;
-    color: inherit;
-    text-align: left;
-    padding: 0;
-    border: 0;
-}
-
-.project-open::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 18px;
-}
-
 .project-stack {
     color: #b7beb9;
-    margin: 14px 0 20px;
     font: 12px/1.8 'DM Mono', monospace;
 }
 
-.project-card .project-links { margin-top: auto; }
-.project-links a { position: relative; z-index: 1; }
 html:has(.project-details[open]) { overflow: hidden; }
 .project-details { margin: auto; width: min(90vw, 510px); padding: 0; }
 .project-details::backdrop { background: #030604ce; backdrop-filter: blur(6px); }

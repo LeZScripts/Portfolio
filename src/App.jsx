@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react';
 
 import { enableSectionScroll } from './sectionScroll.js';
+import ProjectWeb from './ProjectWeb';
 import MumbaiMap from './MumbaiMap';
 
 const homeSections = ['intro', 'about', 'skills', 'work', 'contact'];
@@ -703,35 +704,6 @@ function BeyondCodingPage() {
   );
 }
 
-function ProjectCard({ project }) {
-  const dialog = useRef(null);
-  const titleId = `project-${project.id}`;
-  return (
-    <article className="project-card">
-      <h3>
-        <button type="button" className="project-open" aria-haspopup="dialog"
-          onClick={() => dialog.current.showModal()}>
-          {project.title}
-        </button>
-      </h3>
-      <p className="project-stack">{project.tech.join(' · ')}</p>
-      <div className="project-links">
-        {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
-        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </div>
-      <dialog ref={dialog} className="project-details" aria-labelledby={titleId}
-        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
-        <div>
-          <button type="button" aria-label="Close description" onClick={() => dialog.current.close()}>×</button>
-          <h3 id={titleId}>{project.title}</h3>
-          <small>{project.type} · {project.year}</small>
-          <p>{project.desc}</p>
-        </div>
-      </dialog>
-    </article>
-  );
-}
-
 function App() {
   const [welcomeIndex, setWelcomeIndex] = useState(0);
   const [welcomeLeaving, setWelcomeLeaving] = useState(false);
@@ -832,7 +804,7 @@ function App() {
       document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
     };
     const handleMouseOver = (e) => {
-      if (e.target.closest('a, button, input, textarea, .project-card, .vibe-card, .circle-link, .filter')) {
+      if (e.target.closest('a, button, input, textarea, .vibe-card, .circle-link, .filter')) {
         setCursorHovered(true);
       } else {
         setCursorHovered(false);
@@ -1061,9 +1033,7 @@ function App() {
               ))}
             </div>
           </div>
-          <div className="work-grid">
-            {filteredProjects.map(project => <ProjectCard key={project.id} project={project} />)}
-          </div>
+          <ProjectWeb key={filter} projects={filteredProjects} />
         </section>
 
         <section className="contact section-pad scroll-reveal" id="contact">
