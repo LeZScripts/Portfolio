@@ -1612,7 +1612,8 @@ h2 {
 }
 
 .skills-marquee-row {
-    overflow: hidden;
+    overflow: clip;
+    overflow-clip-margin: 10px;
     white-space: nowrap;
     width: 100%;
     display: flex;
@@ -1622,6 +1623,7 @@ h2 {
     display: flex;
     gap: 16px;
     width: max-content;
+    padding-right: 16px; /* Include the final gap for a seamless half-track loop. */
     animation: skillsMarquee 42s linear infinite;
 }
 
@@ -1637,7 +1639,8 @@ h2 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 13px 30px;
+    gap: 10px;
+    padding: 12px 24px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.09);
@@ -1653,12 +1656,23 @@ h2 {
     user-select: none;
 }
 
+.skill-icon {
+    display: inline-flex;
+    font-size: 21px;
+    filter: brightness(0) invert(1);
+    transition: filter 220ms ease;
+}
+
+.skill-glass-pill:hover .skill-icon {
+    filter: brightness(1) invert(0);
+}
+
 .skill-glass-pill:hover {
     background: rgba(255, 95, 64, 0.14);
     border-color: rgba(255, 95, 64, 0.5);
     color: #ffffff;
     transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 12px 30px rgba(255, 95, 64, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 14px rgba(255, 95, 64, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 @keyframes skillsMarquee {

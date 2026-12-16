@@ -1,3 +1,4 @@
+import SkillIcon from './SkillIcon';
 import { useEffect, useLayoutEffect, useState, useRef } from 'react';
 
 import { enableSectionScroll } from './sectionScroll.js';
@@ -538,7 +539,8 @@ function App() {
               <div className={`skills-marquee-row ${idx % 2 === 1 ? 'reverse' : ''}`} key={cat.name}>
                 <div className="skills-track">
                   {[...cat.items, ...cat.items, ...cat.items, ...cat.items].map((skill, sIdx) => (
-                    <div className="skill-glass-pill" key={`${cat.name}-${sIdx}`}>
+                    <div className="skill-glass-pill" aria-hidden={sIdx >= cat.items.length} key={`${cat.name}-${sIdx}`}>
+                      <SkillIcon skill={skill} />
                       <span className="skill-pill-name">{skill}</span>
                     </div>
                   ))}
@@ -578,12 +580,6 @@ function App() {
                 </a>
                 <a href="https://x.com/Lezscripts" target="_blank" rel="noopener noreferrer" className="social-pill-item" aria-label="X (Twitter) Profile" title="X (Twitter) Profile">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-                <a href="https://medium.com/@zlekhit" target="_blank" rel="noopener noreferrer" className="social-pill-item" aria-label="Medium Blog" title="Medium Blog">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42c1.87 0 3.38 2.88 3.38 6.42zm2.99 0c0 3.02-.45 5.47-1 5.47-.56 0-1-2.45-1-5.47s.44-5.47 1-5.47c.55 0 1 2.45 1 5.47z"/></svg>
-                </a>
-                <a href="https://www.instagram.com/lekhittt" target="_blank" rel="noopener noreferrer" className="social-pill-item" aria-label="Instagram Profile" title="Instagram Profile">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                 </a>
               </div>
             </div>
