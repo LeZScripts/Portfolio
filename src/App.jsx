@@ -1052,6 +1052,7 @@ function App() {
 
         <section className="work section-pad scroll-reveal" id="work">
           <div className="work-header-row">
+            <div className="about-ghost-num" aria-hidden="true">03</div>
             <h2 className="work-main-title"><RandomLetterReveal text="FEATURED WORK" /></h2>
             <div className="filter-row" role="group" aria-label="Filter projects">
               {['All', 'Digital', 'Data'].map(item => (

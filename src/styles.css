@@ -1661,6 +1661,7 @@ h2 {
 }
 
 .work-header-row {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
